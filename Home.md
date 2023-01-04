@@ -126,6 +126,7 @@ psql -U db db < /mnt/ddev_config/import-db/postgresql.db.sql
 ## Log in
 ```
 ddev drush cr
+ddev drush updb
 ddev drush uli
 ```
 # Development

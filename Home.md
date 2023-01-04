@@ -13,6 +13,8 @@ ddev ssh
 psql -U db -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT ALL ON SCHEMA public TO db; GRANT ALL ON SCHEMA public TO public;'
 psql -U db db < /mnt/ddev_config/import-db/postgresql.db.sql
 ```
-## Log in 
+## Log in
+```
 ddev drush cr
 ddev drush uli
+```

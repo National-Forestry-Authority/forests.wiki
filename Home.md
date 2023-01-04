@@ -1,8 +1,9 @@
 # Setting up a local development environment
-## Clone the git repository
+## Set up the code base
 ```
 git clone git@github.com:National-Forestry-Authority/forests.git
 cd forests
+ddev composer install
 ```
 ## Import the database
 ```

@@ -126,11 +126,18 @@ ddev drush updb
 Additional contrib modules not provided by FarmOS can be updated individually, for example
 ```
 ddev composer update drupal/modulename --with-dependencies
+ddev drush cr
+ddev drush updb
 ```
 or for a major-version upgrade
 ```
 composer require drupal/modulename:^2.0
+ddev drush cr
+ddev drush updb
 ```
 Look in composer.json to see which contrib modules should be updated in this way.
+## Configuration management
+@todo
+
 ## Git workflow
 @todo

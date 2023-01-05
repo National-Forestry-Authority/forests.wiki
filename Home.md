@@ -1,5 +1,5 @@
 # Setting up a local development environment
-## Set up the code base
+## Install the codebase
 ```
 git clone git@github.com:National-Forestry-Authority/forests.git
 cd forests
@@ -12,11 +12,6 @@ Add a sites/default/settings.local.php file with the following content:
 <?php
 
 // @codingStandardsIgnoreFile
-
-use Drupal\Core\Installer\InstallerKernel;
-
-assert_options(ASSERT_ACTIVE, TRUE);
-\Drupal\Component\Assertion\Handle::register();
 
 /**
  * Show all error messages, with backtrace information.
@@ -44,22 +39,12 @@ $config['system.performance']['js']['preprocess'] = FALSE;
  */
 $settings['skip_permissions_hardening'] = TRUE;
 
-/**
- * Hast salt.
- * You can generate the salt at
- * @link http://www.sethcardoza.com/tools/random-password-generator Hast salt. @endlink
- */
-$settings['hash_salt'] = 'farm_nfa-test';
+$settings['hash_salt'] = 'mAqwULsZ53DcUF3ZhtOFbB5HbjrbXNbjmntZaqVp2lrEsCKms5ltzziMqxEEl4XDyD2mzJRbHA';
 
 /**
  * Remove 'field_prefix' for new fields.
  */
 $config['field_ui.settings']['field_prefix'] = '';
-
-/**
- * Private file path
- */
-$settings['file_private_path'] = DRUPAL_ROOT . '/private';
 
 /**
  * Enable local development services and null cache bins.
@@ -97,7 +82,6 @@ $databases['default']['default'] = array(
 );
 
 $config['farm_map_mapbox.settings']['api_key'] = 'pk.eyJ1IjoibWlyaWFtLWNhbWJyaWNvIiwiYSI6ImNrcW1kbGpycTAxZzIydXN0bWZkdmNwOHMifQ.x3x7xflLYfm3pzWaXK4V1w';
-
 ```
 Add a sites/development.services.local.yml file with the following content:
 ```
@@ -123,15 +107,29 @@ psql -U db -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT ALL ON SC
 psql -U db db < /mnt/ddev_config/import-db/postgresql.db.sql
 ```
 **@todo - make ddev pgsql_import work**
-## Log in
+## Run pending update hooks and log in
 ```
 ddev drush cr
 ddev drush updb
 ddev drush uli
 ```
 # Development
-## Import config
-@todo
-
-## Update FarmOS
+## Updating FarmOS
+The Forests website is based on the FarmOS Drupal distribution.
+Update the version of FarmOS and the Drupal core and contrib module dependencies with:
+```
+ddev composer update farmos/farmos --with-dependencies
+ddev drush updb
+ddev drush cr
+```
+### Contrib modules not bundled with FarmOS
+Additional contrib modules not bundled with FarmOS can be updated individually, for example
+```
+ddev composer update drupal/modulename --with-dependencies
+```
+or for a major-version upgrade
+```
+composer require drupal/modulename:^2.0
+```
+## Git workflow
 @todo

@@ -119,11 +119,11 @@ The Forests website is based on the FarmOS Drupal distribution.
 Update the version of FarmOS and the Drupal core and contrib module dependencies with:
 ```
 ddev composer update farmos/farmos --with-dependencies
-ddev drush updb
 ddev drush cr
+ddev drush updb
 ```
-### Contrib modules not bundled with FarmOS
-Additional contrib modules not bundled with FarmOS can be updated individually, for example
+### Contrib modules not provided by FarmOS
+Additional contrib modules not provided by FarmOS can be updated individually, for example
 ```
 ddev composer update drupal/modulename --with-dependencies
 ```
@@ -131,5 +131,6 @@ or for a major-version upgrade
 ```
 composer require drupal/modulename:^2.0
 ```
+Look in composer.json to see which contrib modules should be updated in this way.
 ## Git workflow
 @todo

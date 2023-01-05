@@ -137,7 +137,10 @@ ddev drush updb
 ```
 Look in composer.json to see which contrib modules should be updated in this way.
 ## Configuration management
-@todo
+The Forests website is based on the FarmOS distribution but it extends FarmOs with other custom configuration and configuration from contrib modules not included with FarmOS. Because of this we cannot manage drupal configuration with the usual configuration synchronisation tools. Instead we use the report provided by the [Configuration Update Manager](https://www.drupal.org/project/config_update) module at http://forests.ddev.site/admin/config/development/configuration/report. 
+![image](https://user-images.githubusercontent.com/1312689/210794894-17bb4011-1e98-4664-bc4d-9c260114b407.png)
+
+Run the Full report to see the differences between the configuration items provided by the current versions of installed modules and the current configuration in the site database.
 
 ## Git workflow
 @todo

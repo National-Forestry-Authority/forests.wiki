@@ -122,6 +122,20 @@ ddev composer update farmos/farmos --with-dependencies
 ddev drush cr
 ddev drush updb
 ```
+Sometimes you might see the following error about a core-composer-scaffold version mismatch, which can happen when farmOS upgrades core-composer-scaffold. 
+```
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires drupal/core-composer-scaffold 9.5.7, found drupal/core-composer-scaffold[9.5.7] but the package is fixed to 9.5.5 (lock file version) by a partial update and that version does not match. Make sure you list it as an argument for the update command.
+```
+The problem can be resolved by updating core-composer-scaffold before updating farmOS i.e.
+```
+ddev composer update drupal/core-composer-scaffold
+ddev composer update farmos/farmos --with-dependencies
+ddev drush cr
+ddev drush updb
+```
 ### Contrib modules not provided by FarmOS
 Additional contrib modules not provided by FarmOS can be updated individually, for example
 ```

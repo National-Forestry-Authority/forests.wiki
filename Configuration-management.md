@@ -6,6 +6,8 @@ The Forests website is based on the FarmOS distribution but it extends FarmOs wi
 Run the Full report to see the differences between the configuration items provided by the current versions of installed modules and the current configuration in the site database.
 
 ## Exporting configuration changes
+When you have made changes to the configuration and are preparing a merge request you must ensure that your changes are exported to the correct custom module. We do not export to /config/sync like we would do in a normal Drupal project. The following steps should be carried out to ensure your changes will be imported automatically during a deployment.
+
 When you add new or change existing configuration as part of a task, you must export the config to the Farm NFA custom module's config/install folder by:
 1. Adding the item to the `config_devel:` section of `farm_nfa.info.yml` if it it not already there.
 2. Run `ddev drush config:devel-export farm_nfa` to export the files to farm_nfa/config/install
@@ -28,8 +30,7 @@ function farm_nfa_update_90XX(&$sandbox) {
 5. Copy the configuration file previously exported by `drush config:devel-export` into the deployments folder.
 6. You should now test the deployment by reverting to a database snapshot from before you started working on the task. Run `ddev drush updb` to run the update hook and import the new configuration.
 
-## Merging configuration changes
-When you have made changes to the configuration and are preparing a merge request you must ensure that your changes are exported to the correct custom module. We do not export to /config/sync like we would do in a normal Drupal project. The following steps should be carried out to ensure your changes will be imported when they are deployed.
+## Reviewing configuration changes
 
 ### Configuration updates report
 The Configuration Update full report should be empty. You can access the report at [Configuration / Development / Synchronize / Updates report](https://forests.stg.envs.utils.nfa.go.ug/admin/config/development/configuration/report).
@@ -43,7 +44,15 @@ The fourth section `Changed configuration items` should also be empty but curren
 ### Missing configuration items
 If missing configuration items are listed in the first section of the report, this means that there are configuration files in the codebase (source config) that have not been imported into site config.
 
-When you add a new configuration item it should appear in this list. If it does not, it means you have not exported it to a custom module.
+When you add a new configuration item it should appear in this list. If it does not, it means you have not exported it to a custom module. For example if you have added a new configuration item such as a view, and you have followed the steps listed [above](https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management#exporting-configuration-changes), after step 5 you should see the new view listed here.
+
+![image](https://github.com/National-Forestry-Authority/forests/assets/1312689/fbc57d9a-a400-41ff-bf3a-bb94a52ef085)
+
+It would be possible to manually import the view configuration by clicking on the `Import from source` button.
+
+_**However we no not want to import manually on staging and production**_. 
+
+We want to have the configuration automatically imported, which is what happens in step 6 [above](https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management#exporting-configuration-changes) when the update hook is executed.
 
 ### Inactive optional items
 If inactive optional items are listed in the second section of the report, this means that there are optional configuration files in the codebase (source config) that have not been imported into site config.

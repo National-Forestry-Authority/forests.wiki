@@ -5,6 +5,29 @@ The Forests website is based on the FarmOS distribution but it extends FarmOs wi
 
 Run the Full report to see the differences between the configuration items provided by the current versions of installed modules and the current configuration in the site database.
 
+## Exporting configuration changes
+When you add new or change existing configuration as part of a task, you must export the config to the Farm NFA custom module's config/install folder by:
+1. Adding the item to the `config_devel:` section of `farm_nfa.info.yml` if it it not already there.
+2. Run `ddev drush config:devel-export farm_nfa` to export the files to farm_nfa/config/install
+3. Write an update hook to import the new configuration during deployment.
+* The hook will have the following format:
+```
+/**
+ * A description of the configuration being imported.
+ */
+function farm_nfa_update_90XX(&$sandbox) {
+  // Load the config items to be imported. Config yamls are placed in a folder
+  // named after the update hook.
+  $config_path = \Drupal::service('extension.path.resolver')->getPath('module', 'farm_nfa') . "/deployments/90XX";
+  $process = Drush::drush(Drush::aliasManager()->getSelf(), 'config-import', ['--partial'], ['source' => $config_path]);
+  $process->run();
+}
+
+```
+4. Create a folder named for the current hook number. For example for `farm_nfa_update_9020` create the folder `farm_nfa/deployments/9020`
+5. Copy the configuration file previously exported by `drush config:devel-export` into the deployments folder.
+6. You should now test the deployment by reverting to a database snapshot from before you started working on the task. Run `ddev drush updb` to run the update hook and import the new configuration.
+
 ## Merging configuration changes
 When you have made changes to the configuration and are preparing a merge request you must ensure that your changes are exported to the correct custom module. We do not export to /config/sync like we would do in a normal Drupal project. The following steps should be carried out to ensure your changes will be imported when they are deployed.
 
@@ -18,7 +41,9 @@ Click on the `Everything` button to see the full report. The first three section
 The fourth section `Changed configuration items` should also be empty but currently it lists the FarmOs `views.view.plan_admin` configuration item. That is because the config yml file was not updated in FarmOs after the Drupal core update that introduced the change. We have not overridden the view in Forests, so we can ignore it.
 
 ### Missing configuration items
-If missing configuration items are listed in the first section of the report, this means that there are configuration files in the codebase (source config) that have not been imported into site config. 
+If missing configuration items are listed in the first section of the report, this means that there are configuration files in the codebase (source config) that have not been imported into site config.
+
+When you add a new configuration item it should appear in this list. If it does not, it means you have not exported it to a custom module.
 
 ### Inactive optional items
 If inactive optional items are listed in the second section of the report, this means that there are optional configuration files in the codebase (source config) that have not been imported into site config.

@@ -1,5 +1,5 @@
 # Configuration management updates report
-The Forests website is based on the FarmOS distribution but it extends FarmOs with other custom configuration and configuration from contrib modules not included with FarmOS. Because of this we cannot manage drupal configuration with the usual configuration synchronisation tools. Instead we use the report provided by the [Configuration Update Manager](https://www.drupal.org/project/config_update) module at http://forests.ddev.site/admin/config/development/configuration/report.
+The Forests website is based on the FarmOS distribution but it extends FarmOs with other custom configuration and configuration from contrib modules not included with FarmOS. Because of this we cannot manage drupal configuration with the usual configuration synchronisation tools. Instead we use the report provided by the [Configuration Update Manager](https://www.drupal.org/project/config_update) module at https://forests.stg.envs.utils.nfa.go.ug/admin/config/development/configuration/report.
 
 ![image](https://user-images.githubusercontent.com/1312689/210794894-17bb4011-1e98-4664-bc4d-9c260114b407.png)
 
@@ -68,3 +68,15 @@ When you create a new configuration item during development, such as a new view,
 If changed configuration items are listed in the fourth section of the report, this means that changes were made to existing site configuration, and those changes have not be exported.
 
 Similar to the previous section, you will see config items in this section if you have changed an existing connfiguration. When you export the changes with `drush config:devel-export` you should no longer see them here.
+
+## NFA overrides of configuration items
+In some cases when we override core or farmOS configuration and export it to farm_nfa the configuration is not removed from the `Changed configuration items section`.
+
+![image](https://github.com/National-Forestry-Authority/forests/assets/1312689/b76d672e-43f1-40bb-93cd-79ca3baf40b0)
+
+This can happen when drupal determines that the original core or farmOS module's weight is lower than the farm_nfa module. The original source yml is found before the exported farm_nfa module and the report does not take our export into account. We can keep the updates report clean and legible by moving these known overrides to the `NFA overrides` section of the report. 
+
+We can administer these overrides at [Configuration / Farm NFA / Farm NFA configuration update report](https://forests.stg.envs.utils.nfa.go.ug/admin/config/farm-nfa/settings)
+
+### FarmOs version updates
+NOTE after 

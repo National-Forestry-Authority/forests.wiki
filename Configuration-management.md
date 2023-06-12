@@ -54,10 +54,18 @@ _**However we no not want to import manually on staging and production**_.
 
 We want to have the configuration automatically imported, which is what happens in step 6 [above](https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management#exporting-configuration-changes) when the update hook is executed.
 
+Sometimes there will be core or contrib configuration that we do not want to import. To clean up the report and make it easier to detect changes we can exclude these known missing config items from the report. We can administer these exclusions at [Configuration / Farm NFA / Farm NFA configuration update report](https://forests.stg.envs.utils.nfa.go.ug/admin/config/farm-nfa/settings).
+
+_**Missing and inactive items that we know about and do not want to see in the report can be added to the `Excluded configuration items` form.**_
+
 ### Inactive optional items
 If inactive optional items are listed in the second section of the report, this means that there are optional configuration files in the codebase (source config) that have not been imported into site config.
 
 We don't expect to see anything in this list, unless a new module with optional configuration items is installed.
+
+Sometimes there will be optional core or contrib configuration that we do not want to import. To clean up the report and make it easier to detect changes we can exclude these known optional config items from the report. We administer these exclusions at [Configuration / Farm NFA / Farm NFA configuration update report](https://forests.stg.envs.utils.nfa.go.ug/admin/config/farm-nfa/settings).
+
+_**Missing and inactive items that we know about and do not want to see in the report can be added to the `Excluded configuration items` form.**_
 
 ### Added configuration items
 If added configuration items are listed in the third section of the report, this means that there are new configuration in the site that have not be exported to source.
@@ -78,5 +86,7 @@ This can happen when drupal determines that the original core or farmOS module's
 
 We can administer these overrides at [Configuration / Farm NFA / Farm NFA configuration update report](https://forests.stg.envs.utils.nfa.go.ug/admin/config/farm-nfa/settings)
 
+Overridden items that we know about and do not want to see in the report can be added to the `overridden configuration items` form.
+
 ### FarmOs version updates
-NOTE after 
+When we upgrade to the latest version of farmOS there might have been changes made to core or farmOS modules that we would like to incorporate into our overrides. As part of the farmOS update process we should review the NFA overrides. If there are changes that we would like to import we have do do that manually.

@@ -57,8 +57,14 @@ We want to have the configuration automatically imported, which is what happens 
 ### Inactive optional items
 If inactive optional items are listed in the second section of the report, this means that there are optional configuration files in the codebase (source config) that have not been imported into site config.
 
+We don't expect to see anything in this list, unless a new module with optional configuration items is installed.
+
 ### Added configuration items
-If added configuration items are listed in the third section of the report, this means that there are new configuration in the site that have no be exported to source.
+If added configuration items are listed in the third section of the report, this means that there are new configuration in the site that have not be exported to source.
+
+When you create a new configuration item during development, such as a new view, a new field in a content type, a new content type etc, you will see them in this section. This corresponds to step 1 [above](https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management#exporting-configuration-changes). When you export the configuration in step 2 you should no longer see the config item in this section.
 
 ### Changed configuration items
 If changed configuration items are listed in the fourth section of the report, this means that changes were made to existing site configuration, and those changes have not be exported.
+
+Similar to the previous section, you will see config items in this section if you have changed an existing connfiguration. When you export the changes with `drush config:devel-export` you should no longer see them here.

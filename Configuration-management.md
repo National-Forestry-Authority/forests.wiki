@@ -8,11 +8,13 @@ Run the Full report to see the differences between the configuration items provi
 ## Exporting configuration changes
 When you have made changes to the configuration and are preparing a merge request you must ensure that your changes are exported to the correct custom module. We do not export to /config/sync like we would do in a normal Drupal project. The following steps should be carried out to ensure your changes will be imported automatically during a deployment.
 
-When you add new or change existing configuration as part of a task, you must export the config to the Farm NFA custom module's config/install folder by:
-1. Adding the item to the `config_devel:` section of `farm_nfa.info.yml` if it it not already there.
-2. Run `ddev drush config:devel-export farm_nfa` to export the files to farm_nfa/config/install
+When you add new or change existing configuration as part of a task, you must export the config to the Farm NFA custom module's config/install folder:
+1. If the original config was provided by farm_nfa submodule, refresh the module's /config/install y running `drush config:devel-export`. For example, if you have updated `field.field.asset.forest.purpose`, which is provided by farm_nfa_forests, run `ddev drush config:devel-export farm_nfa_forests`.
+2. If the original config was provided by FarmOS, drupal core or a contributed module, export the changes to the farm_nfa module as follows:
+* Add the item to the `config_devel:` section of `farm_nfa.info.yml` if it it not already there.
+* Run `ddev drush config:devel-export farm_nfa` to export the files to farm_nfa/config/install
 3. Write an update hook to import the new configuration during deployment.
-* The hook will have the following format:
+The hook will have the following format:
 ```
 /**
  * A description of the configuration being imported.

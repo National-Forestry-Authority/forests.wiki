@@ -88,5 +88,7 @@ We can administer these overrides at [Configuration / Farm NFA / Farm NFA config
 
 Overridden items that we know about and do not want to see in the report can be added to the `overridden configuration items` form.
 
+**NOTE: When you add overrides and exclusions these settings are also configuration that must be exported, this time to Farm NFA configuration update module. Use `ddev drush config:devel-export farm_nfa_config_update` to do that.**
+
 ### FarmOs version updates
 When we upgrade to the latest version of farmOS there might have been changes made to core or farmOS modules that we would like to incorporate into our overrides. As part of the farmOS update process we should review the NFA overrides. If there are changes that we would like to import we have do do that manually.

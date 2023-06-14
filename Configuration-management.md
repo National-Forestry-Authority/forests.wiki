@@ -13,7 +13,7 @@ When you add new or change existing configuration as part of a task, you must ex
 2. If the original config was provided by FarmOS, drupal core or a contributed module, export the changes to the farm_nfa module as follows:
 * Add the item to the `config_devel:` section of `farm_nfa.info.yml` if it it not already there.
 * Run `ddev drush config:devel-export farm_nfa` to export the files to farm_nfa/config/install
-3. Write an update hook to import the new configuration during deployment.
+3. Write one or more update hook to import the new configuration during deployment.
 The hook will have the following format:
 ```
 /**
@@ -28,6 +28,8 @@ function farm_nfa_update_90XX(&$sandbox) {
 }
 
 ```
+**If you need to install a module and import configuration that depends on that module, the installation should be done in one update hook, and the dependent configuration should be imported in a subsequent update hook. This will avoid failures due to missing dependencies.**
+
 4. Create a folder named for the current hook number. For example for `farm_nfa_update_9020` create the folder `farm_nfa/deployments/9020`
 5. Copy the configuration file previously exported by `drush config:devel-export` into the deployments folder.
 6. You should now test the deployment by reverting to a database snapshot from before you started working on the task. Run `ddev drush updb` to run the update hook and import the new configuration.

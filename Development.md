@@ -1,3 +1,3 @@
-## Updating configuration and database updates
-- For performing any database updates or other tasks such as dependency updates, cache clearing etc. we use the `hook_update_N` function in the `module_name.install` file.
-- for Custom modules use the `hook_post_update` rather than `hook_update_N` in a `module_name.post_update.php` file, and the naming convention should be `module_name_XXX_short_description`, where XXX is a sequence (001, 002.. 999)
+## Updating configuration and content during deployment.
+- Configuration items should be added/updated using update hooks in `module_name.install`. See https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management#exporting-configuration-changes
+- If you need to add taxonomy terms, assets, or other content use `hook_post_update` rather than `hook_update_N` in a `module_name.post_update.php` file, and the naming convention should be `module_name_XXX_short_description`, where XXX is a sequence (001, 002.. 999)

@@ -150,3 +150,6 @@ ddev drush cr
 ddev drush updb
 ```
 Look in composer.json to see which contrib modules should be updated in this way.
+
+## Synchronise configuration
+Review the configuration updates report and consolidate any changes. See https://github.com/National-Forestry-Authority/forests/wiki/Configuration-management
